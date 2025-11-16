@@ -1,0 +1,378 @@
+<html>
+
+<head>
+<meta http-equiv=Content-Type content="text/html; charset=Windows-1254">
+<meta name=Generator content="Microsoft Word 15 (filtered)">
+<style>
+<!--
+ /* Font Definitions */
+ @font-face
+	{font-family:"Cambria Math";
+	panose-1:2 4 5 3 5 4 6 3 2 4;}
+@font-face
+	{font-family:Calibri;
+	panose-1:2 15 5 2 2 2 4 3 2 4;}
+ /* Style Definitions */
+ p.MsoNormal, li.MsoNormal, div.MsoNormal
+	{margin-top:0cm;
+	margin-right:0cm;
+	margin-bottom:8.0pt;
+	margin-left:0cm;
+	line-height:115%;
+	font-size:12.0pt;
+	font-family:"Calibri",sans-serif;}
+.MsoChpDefault
+	{font-size:12.0pt;
+	font-family:"Calibri",sans-serif;}
+.MsoPapDefault
+	{margin-bottom:8.0pt;
+	line-height:115%;}
+@page WordSection1
+	{size:595.3pt 841.9pt;
+	margin:70.85pt 70.85pt 70.85pt 70.85pt;}
+div.WordSection1
+	{page:WordSection1;}
+-->
+</style>
+
+</head>
+
+<body lang=TR style='word-wrap:break-word'>
+
+<div class=WordSection1>
+
+<p class=MsoNormal>&lt;!DOCTYPE html&gt;</p>
+
+<p class=MsoNormal>&lt;html lang=&quot;tr&quot;&gt;</p>
+
+<p class=MsoNormal>&lt;head&gt;</p>
+
+<p class=MsoNormal>    &lt;meta charset=&quot;UTF-8&quot;&gt;</p>
+
+<p class=MsoNormal>    &lt;title&gt;7 Fark Bulma Oyunu&lt;/title&gt;</p>
+
+<p class=MsoNormal>    &lt;style&gt;</p>
+
+<p class=MsoNormal>        /* Stil kodları */</p>
+
+<p class=MsoNormal>        #game-container {</p>
+
+<p class=MsoNormal>            display: flex;</p>
+
+<p class=MsoNormal>            justify-content: center;</p>
+
+<p class=MsoNormal>            gap: 10px;</p>
+
+<p class=MsoNormal>            padding: 20px;</p>
+
+<p class=MsoNormal>        }</p>
+
+<p class=MsoNormal>        .image-wrapper {</p>
+
+<p class=MsoNormal>            position: relative;</p>
+
+<p class=MsoNormal>            cursor: pointer;</p>
+
+<p class=MsoNormal>            border: 2px solid #333;</p>
+
+<p class=MsoNormal>        }</p>
+
+<p class=MsoNormal>        .image-wrapper img {</p>
+
+<p class=MsoNormal>            display: block;</p>
+
+<p class=MsoNormal>            /* Yüklediğiniz görselin yarısının genişliğini
+ayarlayın */</p>
+
+<p class=MsoNormal>            width: 400px; </p>
+
+<p class=MsoNormal>            height: auto;</p>
+
+<p class=MsoNormal>        }</p>
+
+<p class=MsoNormal>        /* Sol resmin sadece sol yarısını göster */</p>
+
+<p class=MsoNormal>        #left-image img {</p>
+
+<p class=MsoNormal>            object-fit: none;</p>
+
+<p class=MsoNormal>            object-position: 0% 0%; /* Sol tarafı göster */</p>
+
+<p class=MsoNormal>            width: 400px; /* Görselin yarısı genişliğinde */</p>
+
+<p class=MsoNormal>            height: 232px; /* Görselin yüksekliğini
+ayarlayın */</p>
+
+<p class=MsoNormal>        }</p>
+
+<p class=MsoNormal>        /* Sağ resmin sadece sağ yarısını göster */</p>
+
+<p class=MsoNormal>        #right-image img {</p>
+
+<p class=MsoNormal>            object-fit: none;</p>
+
+<p class=MsoNormal>            object-position: 100% 0%; /* Sağ tarafı göster
+*/</p>
+
+<p class=MsoNormal>            width: 400px; /* Görselin yarısı genişliğinde */</p>
+
+<p class=MsoNormal>            height: 232px; /* Görselin yüksekliğini
+ayarlayın */</p>
+
+<p class=MsoNormal>        }</p>
+
+<p class=MsoNormal>&nbsp;</p>
+
+<p class=MsoNormal>        /* İşaretleyici Stili */</p>
+
+<p class=MsoNormal>        .marker {</p>
+
+<p class=MsoNormal>            position: absolute;</p>
+
+<p class=MsoNormal>            width: 30px;</p>
+
+<p class=MsoNormal>            height: 30px;</p>
+
+<p class=MsoNormal>            border: 3px solid #ff0000;</p>
+
+<p class=MsoNormal>            border-radius: 50%;</p>
+
+<p class=MsoNormal>            pointer-events: none;</p>
+
+<p class=MsoNormal>            transform: translate(-50%, -50%);</p>
+
+<p class=MsoNormal>            opacity: 0.9;</p>
+
+<p class=MsoNormal>            z-index: 10;</p>
+
+<p class=MsoNormal>        }</p>
+
+<p class=MsoNormal>        .found-text {</p>
+
+<p class=MsoNormal>            color: #008000;</p>
+
+<p class=MsoNormal>            font-weight: bold;</p>
+
+<p class=MsoNormal>        }</p>
+
+<p class=MsoNormal>        #instructions {</p>
+
+<p class=MsoNormal>            text-align: center;</p>
+
+<p class=MsoNormal>            margin-bottom: 20px;</p>
+
+<p class=MsoNormal>            font-size: 1.2em;</p>
+
+<p class=MsoNormal>        }</p>
+
+<p class=MsoNormal>    &lt;/style&gt;</p>
+
+<p class=MsoNormal>&lt;/head&gt;</p>
+
+<p class=MsoNormal>&lt;body&gt;</p>
+
+<p class=MsoNormal>&nbsp;</p>
+
+<p class=MsoNormal>    &lt;h1 id=&quot;instructions&quot;&gt;Sağdaki resme
+tıklayarak 7 farkı bulun! (&lt;span
+id=&quot;count&quot;&gt;0&lt;/span&gt;/7)&lt;/h1&gt;</p>
+
+<p class=MsoNormal>&nbsp;</p>
+
+<p class=MsoNormal>    &lt;div id=&quot;game-container&quot;&gt;</p>
+
+<p class=MsoNormal>        &lt;div class=&quot;image-wrapper&quot;
+id=&quot;left-image&quot;&gt;</p>
+
+<p class=MsoNormal>            &lt;img src=&quot;oyun_gorseli.jpg&quot;
+alt=&quot;Sol Resim&quot;&gt; </p>
+
+<p class=MsoNormal>        &lt;/div&gt;</p>
+
+<p class=MsoNormal>&nbsp;</p>
+
+<p class=MsoNormal>        &lt;div class=&quot;image-wrapper&quot;
+id=&quot;right-image&quot;&gt;</p>
+
+<p class=MsoNormal>            &lt;img src=&quot;oyun_gorseli.jpg&quot;
+alt=&quot;Sağ Resim&quot;&gt;</p>
+
+<p class=MsoNormal>        &lt;/div&gt;</p>
+
+<p class=MsoNormal>    &lt;/div&gt;</p>
+
+<p class=MsoNormal>&nbsp;</p>
+
+<p class=MsoNormal>    &lt;script&gt;</p>
+
+<p class=MsoNormal>        const rightImageWrapper =
+document.getElementById('right-image');</p>
+
+<p class=MsoNormal>        const img = rightImageWrapper.querySelector('img');</p>
+
+<p class=MsoNormal>        const countDisplay =
+document.getElementById('count');</p>
+
+<p class=MsoNormal>        const maxDifferences = 7;</p>
+
+<p class=MsoNormal>        const tolerance = 25; // Hata payı (piksel)</p>
+
+<p class=MsoNormal>&nbsp;</p>
+
+<p class=MsoNormal>        // **Koordinatlar:** Resmin sağ yarısının 400x232
+(yaklaşık) boyutuna göre ayarlanmıştır.</p>
+
+<p class=MsoNormal>        // Koordinatlar, sağ resmin sol üst köşesinden (0,
+0) başlar.</p>
+
+<p class=MsoNormal>        let differences = [</p>
+
+<p class=MsoNormal>            { x: 232, y: 55, found: false, description:
+&quot;Uzun binanın tepesi&quot; }, </p>
+
+<p class=MsoNormal>            { x: 340, y: 155, found: false, description:
+&quot;Uçan daire&quot; }, </p>
+
+<p class=MsoNormal>            { x: 198, y: 150, found: false, description:
+&quot;Soldaki binanın tepesi&quot; }, </p>
+
+<p class=MsoNormal>            { x: 170, y: 220, found: false, description:
+&quot;Yarım yuvarlak binanın detayı&quot; }, </p>
+
+<p class=MsoNormal>            { x: 270, y: 365, found: false, description:
+&quot;Arabanın kapı çizgisi&quot; }, </p>
+
+<p class=MsoNormal>            { x: 360, y: 290, found: false, description:
+&quot;Sağdaki ince uzun binanın penceresi&quot; }, </p>
+
+<p class=MsoNormal>            { x: 205, y: 480, found: false, description:
+&quot;Köprü altındaki küçük ışık&quot; }</p>
+
+<p class=MsoNormal>        ];</p>
+
+<p class=MsoNormal>&nbsp;</p>
+
+<p class=MsoNormal>        let foundCount = 0;</p>
+
+<p class=MsoNormal>&nbsp;</p>
+
+<p class=MsoNormal>        rightImageWrapper.addEventListener('click',
+function(event) {</p>
+
+<p class=MsoNormal>            if (foundCount === maxDifferences) return;</p>
+
+<p class=MsoNormal>&nbsp;</p>
+
+<p class=MsoNormal>            const rect = img.getBoundingClientRect();</p>
+
+<p class=MsoNormal>            const xClick = event.clientX - rect.left;</p>
+
+<p class=MsoNormal>            const yClick = event.clientY - rect.top;</p>
+
+<p class=MsoNormal>&nbsp;</p>
+
+<p class=MsoNormal>            // Ölçeklendirme hesaplamaları</p>
+
+<p class=MsoNormal>            const imgWidth = img.clientWidth;</p>
+
+<p class=MsoNormal>            const originalWidth = 400; // CSS'teki genişlik</p>
+
+<p class=MsoNormal>            const scaleFactor = originalWidth / imgWidth;</p>
+
+<p class=MsoNormal>&nbsp;</p>
+
+<p class=MsoNormal>            const scaledX = xClick * scaleFactor;</p>
+
+<p class=MsoNormal>            const scaledY = yClick * scaleFactor;</p>
+
+<p class=MsoNormal>            </p>
+
+<p class=MsoNormal>            for (let diff of differences) {</p>
+
+<p class=MsoNormal>                if (!diff.found) {</p>
+
+<p class=MsoNormal>                    const distance = Math.sqrt(</p>
+
+<p class=MsoNormal>                        Math.pow(scaledX - diff.x, 2) +
+Math.pow(scaledY - diff.y, 2)</p>
+
+<p class=MsoNormal>                    );</p>
+
+<p class=MsoNormal>&nbsp;</p>
+
+<p class=MsoNormal>                    if (distance &lt;= tolerance) {</p>
+
+<p class=MsoNormal>                        diff.found = true;</p>
+
+<p class=MsoNormal>                        foundCount++;</p>
+
+<p class=MsoNormal>                        </p>
+
+<p class=MsoNormal>                        // İşaretleyiciyi ekle</p>
+
+<p class=MsoNormal>                        addMarker(diff.x, diff.y,
+originalWidth, imgWidth);</p>
+
+<p class=MsoNormal>&nbsp;</p>
+
+<p class=MsoNormal>                        countDisplay.innerText = foundCount;</p>
+
+<p class=MsoNormal>&nbsp;</p>
+
+<p class=MsoNormal>                        if (foundCount === maxDifferences) {</p>
+
+<p class=MsoNormal>                           
+document.getElementById('instructions').innerHTML = '&lt;span
+class=&quot;found-text&quot;&gt;Tebrikler, tüm 7 farkı da
+buldunuz!&lt;/span&gt;';</p>
+
+<p class=MsoNormal>                        }</p>
+
+<p class=MsoNormal>                        break;</p>
+
+<p class=MsoNormal>                    }</p>
+
+<p class=MsoNormal>                }</p>
+
+<p class=MsoNormal>            }</p>
+
+<p class=MsoNormal>        });</p>
+
+<p class=MsoNormal>&nbsp;</p>
+
+<p class=MsoNormal>        // İşaretleyici ekleme fonksiyonu</p>
+
+<p class=MsoNormal>        function addMarker(originalX, originalY, originalW,
+currentW) {</p>
+
+<p class=MsoNormal>            const marker = document.createElement('div');</p>
+
+<p class=MsoNormal>            marker.className = 'marker';</p>
+
+<p class=MsoNormal>            </p>
+
+<p class=MsoNormal>            const scaleFactor = currentW / originalW;</p>
+
+<p class=MsoNormal>            marker.style.left = `${originalX *
+scaleFactor}px`;</p>
+
+<p class=MsoNormal>            marker.style.top = `${originalY *
+scaleFactor}px`;</p>
+
+<p class=MsoNormal>&nbsp;</p>
+
+<p class=MsoNormal>            rightImageWrapper.appendChild(marker);</p>
+
+<p class=MsoNormal>        }</p>
+
+<p class=MsoNormal>    &lt;/script&gt;</p>
+
+<p class=MsoNormal>&lt;/body&gt;</p>
+
+<p class=MsoNormal>&lt;/html&gt;</p>
+
+</div>
+
+</body>
+
+</html>
